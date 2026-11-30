@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>MASU CUPBOARDS | Luxury Furniture & Architectural Interiors – Mpumalanga</title>
+    <meta name="description" content="MASU CUPBOARDS in Kabokweni, Mpumalanga. Custom kitchen cupboards, luxury bedroom wardrobes, headboards, TV stands, wall units, and office furniture with delivery and installation across Mbombela, White River, and Barberton.">
+
+    <!-- Google Fonts: Cormorant Garamond (Editorial Luxury) & Plus Jakarta Sans (Clean Architectural UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: {
+                            950: '#09090A',
+                            900: '#111113',
+                            850: '#18181B',
+                            800: '#222226',
+                            700: '#323238',
+                        },
+                        champagne: {
+                            100: '#F9F3E3',
+                            200: '#F0E1B9',
+                            300: '#E5CA86',
+                            400: '#D4AF37',
+                            500: '#B89225',
+                            600: '#947218',
+                        },
+                        cream: {
+                            50: '#FDFCFA',
+                            100: '#FAF7F2',
+                            200: '#F2ECE1',
+                            300: '#E5DCCB',
+                        },
+                        wood: {
+                            light: '#C5A482',
+                            medium: '#8B6240',
+                            dark: '#4A321F',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'ken-burns': 'kenBurns 22s ease-in-out infinite alternate',
+                        'float-slow': 'floatSlow 4s ease-in-out infinite',
+                        'pulse-ring': 'pulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        kenBurns: {
+                            '0%': { transform: 'scale(1) translate(0, 0)' },
+                            '100%': { transform: 'scale(1.12) translate(-1.5%, -1%)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        pulseRing: {
+                            '0%': { transform: 'scale(0.95)', opacity: '0.75' },
+                            '70%': { transform: 'scale(1.35)', opacity: '0' },
+                            '100%': { transform: 'scale(1.35)', opacity: '0' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Architectural Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111113;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #323238;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        /* Prevent horizontal overflow across all mobile viewports */
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+        }
+
+        /* Luxury Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-fade {
+            opacity: 0;
+            transition: opacity 1.1s ease-out;
+        }
+        .reveal-fade.is-visible {
+            opacity: 1;
+        }
+
+        /* Hero Text Staggered Reveal */
+        .hero-stagger {
+            opacity: 0;
+            transform: translateY(24px);
+            animation: heroReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes heroReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Champagne Gold Button Sweep */
+        .btn-luxury {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+            transition: left 0.65s ease;
+        }
+        .btn-luxury:hover::after {
+            left: 100%;
+        }
+
+        /* Hero Slideshow Crossfade */
+        .hero-slide {
+            opacity: 0;
+            transition: opacity 1.8s ease-in-out;
+            z-index: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass-dark {
+            background: rgba(17, 17, 19, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.18);
+        }
+
+        .glass-light {
+            background: rgba(253, 252, 250, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+
+        /* Accordion Smooth Transition */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .faq-item.open .faq-answer {
+            grid-template-rows: 1fr;
+        }
+        .faq-inner {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-charcoal-900 font-sans antialiased selection:bg-champagne-400 selection:text-charcoal-950">
+
+    <!-- =====================================================================
+         1. CINEMATIC ARCHITECTURAL PRELOADER
+    ====================================================================== -->
+    <div id="preloader" class="fixed inset-0 z-[100] bg-charcoal-950 flex flex-col items-center justify-center transition-opacity duration-700">
+        <div class="text-center px-6">
+            <div class="inline-flex items-center justify-center w-16 h-16 mb-5 rounded-full border border-champagne-400/40 relative">
+                <div class="w-10 h-10 border border-champagne-400 rotate-45 animate-pulse"></div>
+                <span class="font-serif text-champagne-400 text-xl font-semibold absolute">M</span>
+            </div>
+            <p class="font-serif text-2xl sm:text-3xl tracking-[0.28em] text-cream-50 uppercase font-light">MASU CUPBOARDS</p>
+            <p class="text-[11px] tracking-[0.35em] text-champagne-400 uppercase mt-2">Architectural Interiors • Mpumalanga</p>
+            <div class="w-48 h-[1px] bg-charcoal-800 mx-auto mt-6 overflow-hidden rounded-full">
+                <div id="loader-bar" class="h-full bg-gradient-to-r from-champagne-500 via-champagne-300 to-champagne-500 w-0 transition-all duration-700"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         2. FLOATING NAVIGATION BAR (DESKTOP & DEDICATED MOBILE DRAWER)
+    ====================================================================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-4 sm:px-8 lg:px-12">
+        <div class="max-w-7xl mx-auto flex items-center justify-between rounded-2xl px-5 py-3 transition-all duration-500" id="nav-container">
+            <!-- Brand Identity -->
+            <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-charcoal-900 border border-champagne-400/50 flex items-center justify-center shadow-lg group-hover:border-champagne-400 transition-colors">
+                    <span class="font-serif text-champagne-400 text-xl font-bold tracking-wider">M</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif text-lg sm:text-xl font-semibold tracking-[0.16em] text-white leading-none">MASU CUPBOARDS</span>
+                    <span class="text-[9px] tracking-[0.28em] text-champagne-300 uppercase mt-1">Kabokweni • Mpumalanga</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-8 text-xs font-medium tracking-[0.16em] uppercase text-cream-200">
+                <a href="#products" class="hover:text-champagne-400 transition-colors py-2">Collections</a>
+                <a href="#gallery" class="hover:text-champagne-400 transition-colors py-2">Portfolio</a>
+                <a href="#about" class="hover:text-champagne-400 transition-colors py-2">Studio</a>
+                <a href="#testimonials" class="hover:text-champagne-400 transition-colors py-2">Reviews</a>
+                <a href="#faq" class="hover:text-champagne-400 transition-colors py-2">FAQ</a>
+                <a href="#contact" class="hover:text-champagne-400 transition-colors py-2">Contact</a>
+            </nav>
+
+            <!-- Desktop Action Buttons -->
+            <div class="hidden sm:flex items-center gap-3">
+                <a href="tel:0637075260" class="hidden xl:inline-flex items-center gap-2 text-xs tracking-wider text-cream-200 hover:text-champagne-400 px-3 py-2 transition-colors">
+                    <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <span>063 707 5260</span>
+                </a>
+                <a href="#quotation" class="btn-luxury bg-champagne-400 hover:bg-champagne-300 text-charcoal-950 font-semibold text-xs tracking-[0.14em] uppercase px-5 py-3 rounded-xl shadow-lg shadow-champagne-400/20">
+                    Request a Quote
+                </a>
+            </div>
+
+            <!-- Mobile Hamburger Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-charcoal-900/80 border border-champagne-400/30 text-cream-50 hover:text-champagne-400 transition-colors">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 7h16M4 12h16M8 17h12"/>
+                </svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dedicated Mobile Menu Overlay -->
+        <div id="mobile-menu" class="lg:hidden fixed inset-x-4 top-20 rounded-2xl glass-dark p-6 shadow-2xl transform origin-top scale-y-0 opacity-0 pointer-events-none transition-all duration-300 z-50">
+            <nav class="flex flex-col space-y-2 text-sm font-medium tracking-[0.15em] uppercase text-cream-100">
+                <a href="#products" class="mobile-nav-link py-3 px-4 rounded-xl hover:bg-white/5 hover:text-champagne-400 transition-colors flex justify-between items-center">
+                    <span>Our Collections</span>
+                    <span class="text-champagne-400 text-xs">01</span>
+                </a>
+                <a href="#gallery" class="mobile-nav-link py-3 px-4 rounded-xl hover:bg-white/5 hover:text-champagne-400 transition-colors flex justify-between items-center">
+                    <span>Project Gallery</span>
+                    <span class="text-champagne-400 text-xs">02</span>
+                </a>
+                <a href="#about" class="mobile-nav-link py-3 px-4 rounded-xl hover:bg-white/5 hover:text-champagne-400 transition-colors flex justify-between items-center">
+                    <span>About Studio</span>
+                    <span class="text-champagne-400 text-xs">03</span>
+                </a>
+                <a href="#testimonials" class="mobile-nav-link py-3 px-4 rounded-xl hover:bg-white/5 hover:text-champagne-400 transition-colors flex justify-between items-center">
+                    <span>Client Stories</span>
+                    <span class="text-champagne-400 text-xs">04</span>
+                </a>
+                <a href="#faq" class="mobile-nav-link py-3 px-4 rounded-xl hover:bg-white/5 hover:text-champagne-400 transition-colors flex justify-between items-center">
+                    <span>FAQ</span>
+                    <span class="text-champagne-400 text-xs">05</span>
+                </a>
+                <a href="#contact" class="mobile-nav-link py-3 px-4 rounded-xl hover:bg-white/5 hover:text-champagne-400 transition-colors flex justify-between items-center">
+                    <span>Contact & Map</span>
+                    <span class="text-champagne-400 text-xs">06</span>
+                </a>
+            </nav>
+            <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-2 gap-3">
+                <a href="tel:0637075260" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl border border-champagne-400/40 text-cream-50 text-xs font-semibold tracking-wider uppercase">
+                    <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    Call Now
+                </a>
+                <a href="#quotation" class="mobile-nav-link flex items-center justify-center py-3.5 px-4 rounded-xl bg-champagne-400 text-charcoal-950 text-xs font-bold tracking-wider uppercase">
+                    Free Quote
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         3. FULL-SCREEN CINEMATIC VIDEO & SLIDING LUXURY HERO SECTION
+    ====================================================================== -->
+    <section id="home" class="relative min-h-screen w-full flex items-center justify-center overflow-hidden bg-charcoal-950">
+        
+        <!-- Cinematic Background Layer: Continuous Crossfade Photographic Engine + HTML5 Video Overlay -->
+        <div id="hero-media-wrapper" class="absolute inset-0 w-full h-full overflow-hidden">
+            <!-- Slide 1: Luxury Modern Kitchen -->
+            <div class="hero-slide active absolute inset-0 w-full h-full">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85" 
+                     alt="Luxury custom kitchen cupboards and architectural island" 
+                     class="w-full h-full object-cover animate-ken-burns"
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/D4AF37?text=MASU+CUPBOARDS+LUXURY+KITCHENS'">
+            </div>
+            <!-- Slide 2: Contemporary Bedroom Wardrobes -->
+            <div class="hero-slide absolute inset-0 w-full h-full">
+                <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=2000&q=85" 
+                     alt="Bespoke bedroom wardrobes and luxury headboard" 
+                     class="w-full h-full object-cover animate-ken-burns"
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/D4AF37?text=BESPOKE+WARDROBES'">
+            </div>
+            <!-- Slide 3: Modern Living Room Wall Unit & TV Stand -->
+            <div class="hero-slide absolute inset-0 w-full h-full">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85" 
+                     alt="Modern architectural wall units and TV stands" 
+                     class="w-full h-full object-cover animate-ken-burns"
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/D4AF37?text=MODERN+WALL+UNITS'">
+            </div>
+            <!-- Slide 4: Architectural Cabinetry Detail -->
+            <div class="hero-slide absolute inset-0 w-full h-full">
+                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=2000&q=85" 
+                     alt="Sleek kitchen cabinetry installation" 
+                     class="w-full h-full object-cover animate-ken-burns"
+                     onerror="this.src='https://placehold.co/1920x1080/18181B/D4AF37?text=CUSTOM+CABINETRY'">
+            </div>
+
+            <!-- HTML5 Ambient Interior Video Layer (Auto-plays when supported; smoothly yields to slideshow if blocked/offline) -->
+            <video id="hero-video" autoplay muted loop playsinline preload="metadata"
+                   poster="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85"
+                   class="absolute inset-0 w-full h-full object-cover z-[2] opacity-85 transition-opacity duration-1000">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-modern-kitchen-with-wooden-cabinets-and-marble-countertops-42879-large.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!-- Multi-Layered Architectural Dark Overlay for Crisp Readability -->
+        <div class="absolute inset-0 z-[3] bg-gradient-to-b from-charcoal-950/80 via-charcoal-950/55 to-charcoal-950/90"></div>
+        <div class="absolute inset-0 z-[3] bg-radial from-transparent via-charcoal-950/30 to-charcoal-950/80"></div>
+
+        <!-- Subtle Floating Architectural Grid Accents -->
+        <div class="hidden md:block absolute top-28 left-12 w-24 h-24 border-l border-t border-champagne-400/25 z-[4] pointer-events-none"></div>
+        <div class="hidden md:block absolute bottom-28 right-12 w-24 h-24 border-r border-b border-champagne-400/25 z-[4] pointer-events-none"></div>
+
+        <!-- Hero Content Container -->
+        <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-20 text-center">
+            
+            <!-- Brand Eyebrow Badge -->
+            <div class="hero-stagger inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-dark mb-6 sm:mb-8" style="animation-delay: 0.15s;">
+                <span class="w-2 h-2 rounded-full bg-champagne-400 animate-ping"></span>
+                <span class="text-[11px] sm:text-xs font-semibold tracking-[0.32em] uppercase text-champagne-300">
+                    MASU CUPBOARDS
+                </span>
+            </div>
+
+            <!-- Main Architectural Headline -->
+            <h1 class="hero-stagger font-serif text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-medium text-cream-50 leading-[1.08] tracking-tight max-w-5xl mx-auto" style="animation-delay: 0.3s;">
+                Transforming Spaces.<br>
+                <span class="italic font-normal text-champagne-300">Creating Beautiful Living.</span>
+            </h1>
+
+            <!-- Supporting Copy -->
+            <p class="hero-stagger mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-cream-200/90 font-light max-w-2xl mx-auto leading-relaxed px-2" style="animation-delay: 0.48s;">
+                Modern cupboards, stylish furniture and custom interior solutions designed to bring beauty and functionality into every space.
+            </p>
+
+            <!-- Primary & Secondary Call-To-Action Buttons -->
+            <div class="hero-stagger mt-9 sm:mt-11 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-5 px-4 sm:px-0" style="animation-delay: 0.65s;">
+                <a href="#products" class="btn-luxury w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-champagne-400 hover:bg-champagne-300 text-charcoal-950 font-semibold text-xs sm:text-sm tracking-[0.16em] uppercase px-8 py-4 sm:py-4.5 rounded-xl shadow-2xl shadow-champagne-400/25">
+                    <span>Explore Our Furniture</span>
+                    <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+                <a href="#quotation" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 glass-dark hover:bg-white/10 text-cream-50 border border-champagne-400/50 hover:border-champagne-400 font-medium text-xs sm:text-sm tracking-[0.16em] uppercase px-8 py-4 sm:py-4.5 rounded-xl transition-all">
+                    <span>Request a Quote</span>
+                </a>
+            </div>
+
+            <!-- Service Areas Micro-Strip -->
+            <div class="hero-stagger mt-12 sm:mt-16 pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[11px] tracking-[0.22em] uppercase text-cream-300/80" style="animation-delay: 0.85s;">
+                <span class="text-champagne-400 font-semibold">Supply & Installation:</span>
+                <span>Kabokweni</span>
+                <span class="text-champagne-400/50">•</span>
+                <span>Mbombela</span>
+                <span class="text-champagne-400/50">•</span>
+                <span>White River</span>
+                <span class="text-champagne-400/50">•</span>
+                <span>Barberton</span>
+            </div>
+        </div>
+
+        <!-- Slide Indicator Dots & Scroll Cue -->
+        <div class="absolute bottom-6 inset-x-0 z-10 flex items-center justify-between max-w-7xl mx-auto px-6 sm:px-12">
+            <div class="flex items-center gap-2" id="hero-dots">
+                <button aria-label="Slide 1" data-slide="0" class="hero-dot w-8 h-1 rounded-full bg-champagne-400 transition-all"></button>
+                <button aria-label="Slide 2" data-slide="1" class="hero-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+                <button aria-label="Slide 3" data-slide="2" class="hero-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+                <button aria-label="Slide 4" data-slide="3" class="hero-dot w-3 h-1 rounded-full bg-white/30 hover:bg-white/60 transition-all"></button>
+            </div>
+            <a href="#products" class="hidden sm:inline-flex items-center gap-2 text-[10px] tracking-[0.28em] uppercase text-cream-300 hover:text-champagne-400 transition-colors">
+                <span>Scroll to Explore</span>
+                <svg class="w-3.5 h-3.5 animate-bounce text-champagne-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. OUR PRODUCTS AND SERVICES (ALL 8 SIGNATURE CATEGORIES)
+    ====================================================================== -->
+    <section id="products" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 lg:px-12 bg-cream-100 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-16 sm:mb-20 reveal-up">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-600 block mb-3">
+                    Curated Architectural Collections
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium text-charcoal-900 leading-tight">
+                    Our Products & Services
+                </h2>
+                <div class="w-20 h-[1.5px] bg-champagne-400 mx-auto my-6"></div>
+                <p class="text-charcoal-700 text-sm sm:text-base leading-relaxed">
+                    From bespoke architectural kitchen cabinetry to ready-made statement pieces, every MASU Cupboards creation blends timeless elegance with everyday durability.
+                </p>
+            </div>
+
+            <!-- 8-Category Luxury Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                
+                <!-- 1. Kitchen Cupboards -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=85" 
+                             alt="Modern custom kitchen cupboards by MASU Cupboards"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Kitchen+Cupboards'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            01 • Culinary
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Kitchen Cupboards
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Modern, stylish and functional kitchen cupboard designs, including custom-built solutions tailored to your culinary space.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Kitchen Cupboards')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. Bedroom Wardrobes -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up" style="transition-delay: 60ms;">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=900&q=85" 
+                             alt="Luxury fitted and movable bedroom wardrobes"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Bedroom+Wardrobes'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            02 • Sanctuary
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Bedroom Wardrobes
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Beautiful bedroom storage solutions designed to maximise space and elegance with refined finishes and smart compartments.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Bedroom Wardrobes')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. Headboards -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up" style="transition-delay: 120ms;">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=85" 
+                             alt="Designer luxury upholstered and wood headboards"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Luxury+Headboards'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            03 • Comfort
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Headboards
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Stylish headboards that bring comfort and sophistication to bedroom interiors, crafted in rich wood and plush textures.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Headboards')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. TV Stands -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up" style="transition-delay: 180ms;">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85" 
+                             alt="Contemporary floating and floor TV stands"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Modern+TV+Stands'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            04 • Living
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                TV Stands
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Modern TV stands designed for beautiful and organised entertainment spaces with clean lines and concealed cable storage.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('TV Stands')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 5. Wall Units -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" 
+                             alt="Architectural living room wall units"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Contemporary+Wall+Units'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            05 • Architecture
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Wall Units
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Contemporary wall units combining storage, functionality and attractive design to elevate any lounge or feature wall.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Wall Units')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Office Furniture -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up" style="transition-delay: 60ms;">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=85" 
+                             alt="Executive office desks and storage furniture"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Office+Furniture'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            06 • Executive
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Office Furniture
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Professional furniture solutions for modern offices and workspaces, including executive desks, shelving and filing units.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Office Furniture')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 7. Custom-Made Furniture -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up" style="transition-delay: 120ms;">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85" 
+                             alt="Custom bespoke carpentry and tailored furniture"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Custom+Furniture'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            07 • Bespoke
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Custom-Made Furniture
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Furniture designed according to customer preferences, exact measurements and unique space requirements.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Custom-Made Furniture')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 8. Ready-Made Furniture -->
+                <article class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 border border-cream-300/70 flex flex-col reveal-up" style="transition-delay: 180ms;">
+                    <div class="relative h-64 sm:h-72 overflow-hidden bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=85" 
+                             alt="Quality movable ready-made furniture pieces"
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
+                             onerror="this.src='https://placehold.co/800x600/222226/D4AF37?text=Ready-Made+Furniture'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/70 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+                        <span class="absolute top-4 left-4 bg-charcoal-950/80 backdrop-blur-md text-champagne-300 text-[10px] tracking-[0.22em] uppercase px-3 py-1.5 rounded-lg border border-champagne-400/30">
+                            08 • Ready to Place
+                        </span>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-serif text-2xl font-semibold text-charcoal-900 group-hover:text-champagne-600 transition-colors">
+                                Ready-Made Furniture
+                            </h3>
+                            <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                                Quality movable furniture units available in attractive modern designs, crafted for immediate style and convenience.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-cream-200">
+                            <button onclick="selectFurnitureForQuote('Ready-Made Furniture')" 
+                                    class="w-full py-3 px-4 rounded-xl bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 text-xs font-semibold tracking-[0.14em] uppercase transition-all duration-300 flex items-center justify-center gap-2">
+                                <span>Request a Quote</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. LUXURY ARCHITECTURAL PROJECT GALLERY (FILTERABLE + LIGHTBOX)
+    ====================================================================== -->
+    <section id="gallery" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 lg:px-12 bg-charcoal-950 text-cream-50 relative overflow-hidden">
+        <!-- Subtle Ambient Glow -->
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-champagne-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-wood-medium/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10">
+            <!-- Header & Filter Bar -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal-up">
+                <div>
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-400 block mb-3">
+                        Architectural Portfolio
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium text-cream-50 leading-tight">
+                        Luxury Project Gallery
+                    </h2>
+                </div>
+
+                <!-- Interactive Filter Buttons -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button data-filter="all" class="gallery-filter-btn active px-4 py-2.5 rounded-xl text-xs font-semibold tracking-[0.14em] uppercase bg-champagne-400 text-charcoal-950 transition-all">
+                        All Spaces
+                    </button>
+                    <button data-filter="kitchens" class="gallery-filter-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-[0.14em] uppercase bg-charcoal-900 text-cream-200 hover:text-champagne-400 border border-white/10 transition-all">
+                        Kitchens
+                    </button>
+                    <button data-filter="bedrooms" class="gallery-filter-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-[0.14em] uppercase bg-charcoal-900 text-cream-200 hover:text-champagne-400 border border-white/10 transition-all">
+                        Wardrobes & Beds
+                    </button>
+                    <button data-filter="living" class="gallery-filter-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-[0.14em] uppercase bg-charcoal-900 text-cream-200 hover:text-champagne-400 border border-white/10 transition-all">
+                        TV & Wall Units
+                    </button>
+                    <button data-filter="office" class="gallery-filter-btn px-4 py-2.5 rounded-xl text-xs font-medium tracking-[0.14em] uppercase bg-charcoal-900 text-cream-200 hover:text-champagne-400 border border-white/10 transition-all">
+                        Offices
+                    </button>
+                </div>
+            </div>
+
+            <!-- Masonry-Inspired Editorial Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                
+                <!-- Gallery Item 1 -->
+                <div data-category="kitchens" onclick="openLightbox(this)" class="gallery-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer border border-white/10 reveal-up">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Modern matte charcoal and natural oak kitchen cupboard installation"
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent opacity-75 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 font-semibold">Kitchen Installation</span>
+                        <h3 class="font-serif text-2xl text-white mt-1">Contemporary Culinary Suite</h3>
+                        <p class="text-xs text-cream-300/80 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Custom handleless cabinetry & warm timber accents</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div data-category="bedrooms" onclick="openLightbox(this)" class="gallery-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer border border-white/10 reveal-up" style="transition-delay: 80ms;">
+                    <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Luxury bedroom suite with custom headboard and fitted wardrobes"
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent opacity-75 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 font-semibold">Bedroom Sanctuary</span>
+                        <h3 class="font-serif text-2xl text-white mt-1">Architectural Headboard & Wardrobe</h3>
+                        <p class="text-xs text-cream-300/80 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Floor-to-ceiling storage & bespoke bed framing</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div data-category="living" onclick="openLightbox(this)" class="gallery-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer border border-white/10 reveal-up" style="transition-delay: 160ms;">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Luxury floating TV stand and architectural wall unit"
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent opacity-75 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 font-semibold">Living Space</span>
+                        <h3 class="font-serif text-2xl text-white mt-1">Bespoke Media Wall Unit</h3>
+                        <p class="text-xs text-cream-300/80 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Integrated ambient lighting & concealed media storage</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div data-category="bedrooms" onclick="openLightbox(this)" class="gallery-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer border border-white/10 reveal-up">
+                    <img src="https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Walk-in wardrobe cabinetry with warm LED interior illumination"
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent opacity-75 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 font-semibold">Custom Wardrobes</span>
+                        <h3 class="font-serif text-2xl text-white mt-1">Tailored Dressing Room Cabinetry</h3>
+                        <p class="text-xs text-cream-300/80 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Precision shelving, hanging rails & soft-close drawers</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div data-category="office" onclick="openLightbox(this)" class="gallery-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer border border-white/10 reveal-up" style="transition-delay: 80ms;">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Modern executive office desk and architectural cabinetry"
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent opacity-75 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 font-semibold">Workspace Solutions</span>
+                        <h3 class="font-serif text-2xl text-white mt-1">Executive Studio & Office Suite</h3>
+                        <p class="text-xs text-cream-300/80 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Ergonomic desks & architectural storage wall systems</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div data-category="kitchens" onclick="openLightbox(this)" class="gallery-card group relative h-80 sm:h-96 rounded-2xl overflow-hidden cursor-pointer border border-white/10 reveal-up" style="transition-delay: 160ms;">
+                    <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1000&q=85" 
+                         alt="Warm natural wood and cream luxury kitchen transformation"
+                         class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/20 to-transparent opacity-75 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 inset-x-0 p-6 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+                        <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 font-semibold">Interior Transformation</span>
+                        <h3 class="font-serif text-2xl text-white mt-1">Warm Timber & Cream Kitchen</h3>
+                        <p class="text-xs text-cream-300/80 mt-1 opacity-0 group-hover:opacity-100 transition-opacity duration-500">Full design, manufacturing & installation in Mpumalanga</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. ABOUT MASU CUPBOARDS & WHY CHOOSE US
+    ====================================================================== -->
+    <section id="about" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 lg:px-12 bg-cream-50 relative">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Split Architectural About Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                
+                <!-- Left Visual Showcase -->
+                <div class="lg:col-span-6 relative reveal-up">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] bg-charcoal-900">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85" 
+                             alt="MASU Cupboards interior design craftsmanship in Kabokweni"
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-charcoal-950/40 via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Floating Architectural Accent Card -->
+                    <div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-6 bg-charcoal-950 text-cream-50 p-6 sm:p-7 rounded-2xl shadow-2xl border border-champagne-400/30 max-w-xs">
+                        <p class="font-serif text-3xl text-champagne-400 font-semibold">Kabokweni</p>
+                        <p class="text-xs tracking-[0.18em] uppercase text-cream-300 mt-1">Crafted in Mpumalanga</p>
+                        <p class="text-xs text-cream-300/75 mt-3 leading-relaxed">
+                            Delivering and installing bespoke and movable furniture across Mbombela, White River, Barberton & surrounding areas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Story -->
+                <div class="lg:col-span-6 reveal-up" style="transition-delay: 120ms;">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-600 block mb-3">
+                        About MASU CUPBOARDS
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal-900 leading-tight">
+                        Crafting Spaces.<br>
+                        <span class="italic text-wood-medium">Inspiring Living.</span>
+                    </h2>
+                    <div class="w-16 h-[1.5px] bg-champagne-400 my-6"></div>
+                    <p class="text-charcoal-800 text-base sm:text-lg leading-relaxed font-normal">
+                        MASU CUPBOARDS brings together modern furniture design, quality craftsmanship and practical interior solutions. Based in Kabokweni, we provide stylish furniture, custom designs, delivery and installation to customers across Mbombela and surrounding areas.
+                    </p>
+                    <p class="mt-4 text-charcoal-700 text-sm sm:text-base leading-relaxed">
+                        At MASU Cupboards, we specialise in supplying and building high-quality movable furniture units for every space – kitchen cupboards, bedroom wardrobes, headboards, TV stands, wall units and office furniture. From ready-made pieces to custom furniture, we bring style and quality to your home or office.
+                    </p>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-4">
+                        <a href="#quotation" class="btn-luxury bg-charcoal-900 hover:bg-champagne-400 text-cream-50 hover:text-charcoal-950 font-semibold text-xs tracking-[0.16em] uppercase px-7 py-4 rounded-xl transition-colors">
+                            Start Your Project
+                        </a>
+                        <a href="https://wa.me/27637075260" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-charcoal-900 hover:text-champagne-600 px-4 py-3 transition-colors">
+                            <span>Chat on WhatsApp</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WHY CHOOSE MASU CUPBOARDS? (4 Premium Animated Cards) -->
+            <div class="mt-24 sm:mt-32">
+                <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+                    <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-600 block mb-2">
+                        The MASU Standard
+                    </span>
+                    <h3 class="font-serif text-3xl sm:text-4xl font-medium text-charcoal-900">
+                        Why Choose MASU CUPBOARDS?
+                    </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Card 1 -->
+                    <div class="group bg-white p-7 sm:p-8 rounded-2xl border border-cream-300/80 hover:border-champagne-400 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 reveal-up">
+                        <div class="w-12 h-12 rounded-xl bg-cream-100 group-hover:bg-charcoal-900 text-champagne-600 group-hover:text-champagne-400 flex items-center justify-center transition-colors duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
+                        </div>
+                        <h4 class="font-serif text-2xl font-semibold text-charcoal-900">Modern and Stylish Designs</h4>
+                        <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                            Contemporary architectural lines, rich wood grains, and sleek finishes curated for sophisticated modern homes and offices.
+                        </p>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="group bg-white p-7 sm:p-8 rounded-2xl border border-cream-300/80 hover:border-champagne-400 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 reveal-up" style="transition-delay: 80ms;">
+                        <div class="w-12 h-12 rounded-xl bg-cream-100 group-hover:bg-charcoal-900 text-champagne-600 group-hover:text-champagne-400 flex items-center justify-center transition-colors duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+                        </div>
+                        <h4 class="font-serif text-2xl font-semibold text-charcoal-900">Quality Craftsmanship</h4>
+                        <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                            Precision cabinet-making built with durable boards, sturdy hardware, and meticulous attention to every joint and edge.
+                        </p>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="group bg-white p-7 sm:p-8 rounded-2xl border border-cream-300/80 hover:border-champagne-400 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 reveal-up" style="transition-delay: 160ms;">
+                        <div class="w-12 h-12 rounded-xl bg-cream-100 group-hover:bg-charcoal-900 text-champagne-600 group-hover:text-champagne-400 flex items-center justify-center transition-colors duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h4 class="font-serif text-2xl font-semibold text-charcoal-900">Affordable Furniture Solutions</h4>
+                        <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                            Direct workshop value offering luxury aesthetics and long-lasting strength at honest, accessible pricing.
+                        </p>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="group bg-white p-7 sm:p-8 rounded-2xl border border-cream-300/80 hover:border-champagne-400 shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1.5 reveal-up" style="transition-delay: 240ms;">
+                        <div class="w-12 h-12 rounded-xl bg-cream-100 group-hover:bg-charcoal-900 text-champagne-600 group-hover:text-champagne-400 flex items-center justify-center transition-colors duration-300 mb-6">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                        </div>
+                        <h4 class="font-serif text-2xl font-semibold text-charcoal-900">Delivery and Installation</h4>
+                        <p class="mt-3 text-sm text-charcoal-700 leading-relaxed">
+                            Seamless transport and professional fitting across Kabokweni, Mbombela, White River, Barberton and nearby areas.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         7. SOUTH AFRICAN TESTIMONIALS (EXACTLY THREE ILLUSTRATIVE SAMPLES)
+    ====================================================================== -->
+    <section id="testimonials" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-charcoal-900 text-cream-50 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto relative z-10">
+            
+            <!-- Header & Clear Illustrative Sample Disclosure -->
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal-up">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-400 block mb-3">
+                    Client Experiences
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-cream-50">
+                    Spaces Transformed Across Mpumalanga
+                </h2>
+                <div class="mt-4 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-champagne-400/25">
+                    <span class="w-1.5 h-1.5 rounded-full bg-champagne-400"></span>
+                    <span class="text-[11px] tracking-wide text-cream-300">
+                        Illustrative Sample Testimonials — Representative of typical client projects
+                    </span>
+                </div>
+            </div>
+
+            <!-- Automatic & Interactive 3-Card Testimonial Carousel -->
+            <div class="relative">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8" id="testimonial-cards">
+                    
+                    <!-- Testimonial 1: Kitchen Cupboards -->
+                    <div class="testimonial-card active bg-charcoal-850 p-8 rounded-2xl border border-champagne-400/40 shadow-xl transition-all duration-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-champagne-400 font-semibold px-3 py-1 rounded-md bg-champagne-400/10">
+                                    Illustrative Sample
+                                </span>
+                                <span class="font-serif text-4xl text-champagne-400/40 leading-none">“</span>
+                            </div>
+                            <p class="text-cream-100 text-base leading-relaxed italic font-serif text-xl">
+                                "MASU Cupboards completely transformed our kitchen in Mbombela. The modern wood-grain cupboards and clean finishes look like something out of a design magazine, and the installation team was punctual and super neat."
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-cream-50">Thabo M.</p>
+                                <p class="text-xs text-champagne-300 mt-0.5">Mbombela • Kitchen Cupboards</p>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-300/60">Sample Review 01</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2: Bedroom Wardrobes -->
+                    <div class="testimonial-card bg-charcoal-850 p-8 rounded-2xl border border-white/10 shadow-xl transition-all duration-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-champagne-400 font-semibold px-3 py-1 rounded-md bg-champagne-400/10">
+                                    Illustrative Sample
+                                </span>
+                                <span class="font-serif text-4xl text-champagne-400/40 leading-none">“</span>
+                            </div>
+                            <p class="text-cream-100 text-base leading-relaxed italic font-serif text-xl">
+                                "We ordered custom bedroom wardrobes and a matching headboard for our home in White River. The storage layout maximises every centimetre of our main bedroom, and the quality of the workmanship is top class."
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-cream-50">Naledi K.</p>
+                                <p class="text-xs text-champagne-300 mt-0.5">White River • Bedroom Wardrobes</p>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-300/60">Sample Review 02</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3: Custom Furniture & Wall Unit -->
+                    <div class="testimonial-card bg-charcoal-850 p-8 rounded-2xl border border-white/10 shadow-xl transition-all duration-500 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="text-[10px] tracking-[0.2em] uppercase text-champagne-400 font-semibold px-3 py-1 rounded-md bg-champagne-400/10">
+                                    Illustrative Sample
+                                </span>
+                                <span class="font-serif text-4xl text-champagne-400/40 leading-none">“</span>
+                            </div>
+                            <p class="text-cream-100 text-base leading-relaxed italic font-serif text-xl">
+                                "From quoting in Kabokweni to delivering our custom TV stand and lounge wall unit in Barberton, the service was effortless. Affordable pricing without compromising on luxury style."
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between">
+                            <div>
+                                <p class="font-semibold text-sm text-cream-50">Sipho & Zanele D.</p>
+                                <p class="text-xs text-champagne-300 mt-0.5">Barberton • Custom Furniture</p>
+                            </div>
+                            <span class="text-[10px] uppercase tracking-widest text-cream-300/60">Sample Review 03</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Carousel Controls -->
+                <div class="mt-10 flex items-center justify-center gap-3" id="testimonial-dots">
+                    <button aria-label="Highlight Testimonial 1" onclick="setActiveTestimonial(0)" class="t-dot w-8 h-1.5 rounded-full bg-champagne-400 transition-all"></button>
+                    <button aria-label="Highlight Testimonial 2" onclick="setActiveTestimonial(1)" class="t-dot w-3 h-1.5 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+                    <button aria-label="Highlight Testimonial 3" onclick="setActiveTestimonial(2)" class="t-dot w-3 h-1.5 rounded-full bg-white/25 hover:bg-white/50 transition-all"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         8. FREQUENTLY ASKED QUESTIONS (EXACTLY 6 ANIMATED ACCORDION ITEMS)
+    ====================================================================== -->
+    <section id="faq" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream-100">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="text-center mb-14 reveal-up">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-600 block mb-3">
+                    Client Information
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal-900">
+                    Frequently Asked Questions
+                </h2>
+                <div class="w-16 h-[1.5px] bg-champagne-400 mx-auto mt-5"></div>
+            </div>
+
+            <!-- 6 Questions Accordion -->
+            <div class="space-y-4 reveal-up" id="faq-accordion">
+                
+                <!-- Q1 -->
+                <div class="faq-item open bg-white rounded-2xl border border-cream-300/90 overflow-hidden shadow-sm transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 sm:px-8 py-5 sm:py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">
+                            1. What types of furniture does MASU CUPBOARDS offer?
+                        </span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-cream-100 text-charcoal-900 flex items-center justify-center shrink-0 transition-transform duration-300 rotate-45">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner">
+                            <p class="px-6 sm:px-8 pb-6 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200/70 pt-4">
+                                We supply and manufacture modern movable and fitted furniture units including kitchen cupboards, bedroom wardrobes, headboards, TV stands, wall units, office furniture, custom-made furniture and ready-made pieces.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="faq-item bg-white rounded-2xl border border-cream-300/90 overflow-hidden shadow-sm transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 sm:px-8 py-5 sm:py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">
+                            2. Do you make custom kitchen cupboards?
+                        </span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-cream-100 text-charcoal-900 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner">
+                            <p class="px-6 sm:px-8 pb-6 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200/70 pt-4">
+                                Yes. We design and build custom kitchen cupboards tailored to your exact room measurements, preferred layout, colour palette and storage requirements.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="faq-item bg-white rounded-2xl border border-cream-300/90 overflow-hidden shadow-sm transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 sm:px-8 py-5 sm:py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">
+                            3. Do you offer bedroom wardrobes and TV stands?
+                        </span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-cream-100 text-charcoal-900 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner">
+                            <p class="px-6 sm:px-8 pb-6 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200/70 pt-4">
+                                Yes. We offer both ready-made and custom-designed bedroom wardrobes, modern TV stands, wall units and matching headboards in a wide selection of contemporary finishes.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="faq-item bg-white rounded-2xl border border-cream-300/90 overflow-hidden shadow-sm transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 sm:px-8 py-5 sm:py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">
+                            4. Do you provide delivery and installation?
+                        </span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-cream-100 text-charcoal-900 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner">
+                            <p class="px-6 sm:px-8 pb-6 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200/70 pt-4">
+                                Yes, we provide reliable delivery and professional on-site installation to ensure your cupboards and furniture are fitted securely and neatly.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="faq-item bg-white rounded-2xl border border-cream-300/90 overflow-hidden shadow-sm transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 sm:px-8 py-5 sm:py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">
+                            5. Which areas do you serve?
+                        </span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-cream-100 text-charcoal-900 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner">
+                            <p class="px-6 sm:px-8 pb-6 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200/70 pt-4">
+                                Based in Kabokweni (Opposite WEM School), we serve Kabokweni, Mbombela, White River, Barberton and nearby surrounding areas across Mpumalanga.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="faq-item bg-white rounded-2xl border border-cream-300/90 overflow-hidden shadow-sm transition-colors">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 sm:px-8 py-5 sm:py-6 text-left flex items-center justify-between gap-4 focus:outline-none">
+                        <span class="font-serif text-xl sm:text-2xl font-semibold text-charcoal-900">
+                            6. How can I request a furniture quotation?
+                        </span>
+                        <span class="faq-icon w-8 h-8 rounded-full bg-cream-100 text-charcoal-900 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-inner">
+                            <p class="px-6 sm:px-8 pb-6 text-sm sm:text-base text-charcoal-700 leading-relaxed border-t border-cream-200/70 pt-4">
+                                Simply complete our Request a Quotation form below with your furniture details, or message/call us directly on WhatsApp at <strong>063 707 5260</strong> for a prompt, obligation-free quote.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         9. REQUEST A QUOTATION SECTION (LUXURY INTERACTIVE ENQUIRY STUDIO)
+    ====================================================================== -->
+    <section id="quotation" class="py-20 sm:py-28 lg:py-32 px-4 sm:px-8 lg:px-12 bg-charcoal-950 text-cream-50 relative overflow-hidden">
+        <!-- Decorative Champagne Frame -->
+        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(#D4AF37 0.75px, transparent 0.75px); background-size: 32px 32px;"></div>
+
+        <div class="max-w-5xl mx-auto relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 reveal-up">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-400 block mb-3">
+                    Complimentary Consultation
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-medium text-cream-50">
+                    Let's Create Your Dream Space.
+                </h2>
+                <p class="mt-4 text-cream-300 text-sm sm:text-base leading-relaxed">
+                    Tell us about the cupboards or furniture pieces you have in mind. Our team will prepare a tailored quotation for your home or office.
+                </p>
+            </div>
+
+            <!-- Quotation Form Card -->
+            <div class="glass-dark rounded-3xl p-6 sm:p-10 lg:p-12 shadow-2xl reveal-up">
+                <form id="quotation-form" class="space-y-6" novalidate>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label for="q-name" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Full Name *
+                            </label>
+                            <input type="text" id="q-name" name="fullName" required placeholder="e.g. Lerato Nkosi"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 placeholder-cream-300/40 text-sm focus:outline-none transition-colors">
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="q-phone" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Phone Number (WhatsApp / Call) *
+                            </label>
+                            <input type="tel" id="q-phone" name="phoneNumber" required placeholder="e.g. 072 123 4567"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 placeholder-cream-300/40 text-sm focus:outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Email Address -->
+                        <div>
+                            <label for="q-email" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Email Address
+                            </label>
+                            <input type="email" id="q-email" name="emailAddress" placeholder="e.g. lerato@example.co.za"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 placeholder-cream-300/40 text-sm focus:outline-none transition-colors">
+                        </div>
+
+                        <!-- Furniture Required -->
+                        <div>
+                            <label for="q-furniture" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Furniture Required *
+                            </label>
+                            <select id="q-furniture" name="furnitureRequired" required
+                                    class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 text-sm focus:outline-none transition-colors">
+                                <option value="Kitchen Cupboards">Kitchen Cupboards</option>
+                                <option value="Bedroom Wardrobes">Bedroom Wardrobes</option>
+                                <option value="Headboards">Headboards</option>
+                                <option value="TV Stands">TV Stands</option>
+                                <option value="Wall Units">Wall Units</option>
+                                <option value="Office Furniture">Office Furniture</option>
+                                <option value="Custom-Made Furniture">Custom-Made Furniture</option>
+                                <option value="Ready-Made Furniture">Ready-Made Furniture</option>
+                                <option value="Multiple / Full Home Package">Multiple / Full Home Package</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <!-- Preferred Design -->
+                        <div>
+                            <label for="q-design" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Preferred Design
+                            </label>
+                            <select id="q-design" name="preferredDesign"
+                                    class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 text-sm focus:outline-none transition-colors">
+                                <option value="Modern Minimalist">Modern Minimalist</option>
+                                <option value="Natural Wood & Warm Tones">Natural Wood & Warm Tones</option>
+                                <option value="High-Gloss Contemporary">High-Gloss Contemporary</option>
+                                <option value="Matte Charcoal & Gold Accents">Matte Charcoal & Gold Accents</option>
+                                <option value="Classic Luxury">Classic Luxury</option>
+                                <option value="Need Design Advice">Need Design Advice</option>
+                            </select>
+                        </div>
+
+                        <!-- Measurements (Optional) -->
+                        <div>
+                            <label for="q-measurements" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Measurements (Optional)
+                            </label>
+                            <input type="text" id="q-measurements" name="measurements" placeholder="e.g. 3.2m x 2.4m"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 placeholder-cream-300/40 text-sm focus:outline-none transition-colors">
+                        </div>
+
+                        <!-- Location -->
+                        <div>
+                            <label for="q-location" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                                Location *
+                            </label>
+                            <input type="text" id="q-location" name="location" required placeholder="e.g. Mbombela / Kabokweni"
+                                   class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 placeholder-cream-300/40 text-sm focus:outline-none transition-colors">
+                        </div>
+                    </div>
+
+                    <!-- Additional Requirements -->
+                    <div>
+                        <label for="q-notes" class="block text-xs font-semibold tracking-[0.16em] uppercase text-champagne-300 mb-2">
+                            Additional Requirements
+                        </label>
+                        <textarea id="q-notes" name="additionalRequirements" rows="3" placeholder="Share colour preferences, timeline, delivery & installation needs, or any special requests..."
+                                  class="w-full px-4 py-3.5 rounded-xl bg-charcoal-900/90 border border-white/15 focus:border-champagne-400 text-cream-50 placeholder-cream-300/40 text-sm focus:outline-none transition-colors"></textarea>
+                    </div>
+
+                    <!-- Submit CTA Button -->
+                    <div class="pt-2">
+                        <button type="submit" class="btn-luxury w-full py-4.5 sm:py-5 px-8 rounded-xl bg-gradient-to-r from-champagne-500 via-champagne-400 to-champagne-300 text-charcoal-950 font-bold text-xs sm:text-sm tracking-[0.2em] uppercase shadow-xl shadow-champagne-400/20 hover:shadow-champagne-400/35 cursor-pointer">
+                            REQUEST YOUR FREE QUOTATION
+                        </button>
+                    </div>
+
+                    <!-- Destination Notice -->
+                    <p class="text-center text-[11px] text-cream-300/70">
+                        Your quotation enquiry is formatted for instant dispatch to MASU CUPBOARDS (063 707 5260).
+                    </p>
+                </form>
+
+                <!-- Dynamic Confirmation & WhatsApp Handoff Panel -->
+                <div id="quotation-confirmation" class="hidden mt-8 p-6 sm:p-8 rounded-2xl bg-charcoal-900 border border-champagne-400/50 text-center">
+                    <div class="w-12 h-12 rounded-full bg-champagne-400/20 text-champagne-400 flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-cream-50">Quotation Request Prepared</h3>
+                    <p id="confirmation-summary" class="text-sm text-cream-300 mt-2 max-w-xl mx-auto leading-relaxed"></p>
+                    <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <a id="whatsapp-quote-dispatch" href="https://wa.me/27637075260" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-xs tracking-[0.14em] uppercase shadow-lg transition-all">
+                            <span>Send Immediately via WhatsApp</span>
+                        </a>
+                        <button type="button" onclick="copyQuoteSummary()" class="w-full sm:w-auto px-5 py-3.5 rounded-xl border border-white/20 hover:border-champagne-400 text-cream-100 text-xs tracking-[0.14em] uppercase transition-colors">
+                            Copy Enquiry Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         10. CONTACT SECTION, GOOGLE MAPS & DIRECT ENQUIRY
+    ====================================================================== -->
+    <section id="contact" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream-100">
+        <div class="max-w-7xl mx-auto">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-up">
+                <span class="text-xs font-semibold tracking-[0.3em] uppercase text-champagne-600 block mb-3">
+                    Visit Our Workshop & Showroom
+                </span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-medium text-charcoal-900">
+                    Get in Touch with MASU CUPBOARDS
+                </h2>
+                <div class="w-16 h-[1.5px] bg-champagne-400 mx-auto mt-5"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+                
+                <!-- Left Column: Business Details, Action Buttons & Quick Contact Form -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-white p-7 sm:p-9 rounded-3xl border border-cream-300/80 shadow-sm reveal-up">
+                    <div>
+                        <span class="text-[11px] font-bold tracking-[0.25em] uppercase text-champagne-600">Headquarters</span>
+                        <h3 class="font-serif text-3xl font-semibold text-charcoal-900 mt-1">MASU CUPBOARDS</h3>
+                        
+                        <div class="mt-6 space-y-5 text-sm text-charcoal-700">
+                            <!-- Address -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-cream-100 text-champagne-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-charcoal-900">Location</p>
+                                    <p class="mt-0.5 leading-relaxed">Opposite WEM School, Kabokweni, 1245, Mpumalanga, South Africa.</p>
+                                </div>
+                            </div>
+
+                            <!-- Telephone -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-cream-100 text-champagne-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-charcoal-900">Telephone & WhatsApp</p>
+                                    <p class="mt-0.5">063 707 5260</p>
+                                </div>
+                            </div>
+
+                            <!-- Service Areas -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-cream-100 text-champagne-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-charcoal-900">Service Areas</p>
+                                    <p class="mt-0.5">Kabokweni, Mbombela, White River, Barberton and nearby areas.</p>
+                                </div>
+                            </div>
+
+                            <!-- Official Email Status -->
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-9 h-9 rounded-xl bg-cream-100 text-champagne-600 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-charcoal-900">Email Enquiries</p>
+                                    <p class="mt-0.5 text-xs text-charcoal-600">Direct email channel activates once official company email is supplied. Use WhatsApp or the enquiry form below for immediate assistance.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Click-to-Call & WhatsApp Contact Buttons -->
+                        <div class="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a href="tel:0637075260" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-cream-50 font-semibold text-xs tracking-[0.14em] uppercase transition-colors">
+                                <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                                <span>Call 063 707 5260</span>
+                            </a>
+                            <a href="https://wa.me/27637075260" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-xs tracking-[0.14em] uppercase transition-colors">
+                                <span>WhatsApp Us</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Contact Message Form -->
+                    <form id="quick-contact-form" class="mt-8 pt-6 border-t border-cream-200 space-y-3" novalidate>
+                        <p class="text-xs font-bold tracking-[0.18em] uppercase text-charcoal-900">Send a Quick Message</p>
+                        <input type="text" id="c-name" required placeholder="Your Name" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-champagne-500">
+                        <input type="tel" id="c-phone" required placeholder="Your Phone Number" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-champagne-500">
+                        <textarea id="c-message" rows="2" required placeholder="How can we assist you?" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-300 text-sm focus:outline-none focus:border-champagne-500"></textarea>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-champagne-400 hover:bg-champagne-300 text-charcoal-950 font-bold text-xs tracking-[0.16em] uppercase transition-colors">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Google Maps Integration -->
+                <div class="lg:col-span-7 rounded-3xl overflow-hidden border border-cream-300/80 shadow-sm min-h-[380px] lg:min-h-full relative bg-charcoal-900 reveal-up" style="transition-delay: 120ms;">
+                    <iframe 
+                        title="MASU CUPBOARDS Location - Opposite WEM School, Kabokweni, Mpumalanga"
+                        src="https://maps.google.com/maps?q=WEM%20School%20Kabokweni%201245%20Mpumalanga%20South%20Africa&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                        class="w-full h-full min-h-[400px] border-0 filter contrast-105"
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="absolute bottom-4 left-4 right-4 sm:right-auto glass-dark px-4 py-3 rounded-xl text-cream-50 text-xs flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-champagne-400 shrink-0"></span>
+                        <span>Opposite WEM School, Kabokweni, 1245, Mpumalanga</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         11. CHARCOAL-BLACK & CHAMPAGNE-GOLD LUXURY FOOTER
+    ====================================================================== -->
+    <footer class="bg-charcoal-950 text-cream-200 border-t border-champagne-400/20 pt-16 sm:pt-20 pb-24 sm:pb-14 px-4 sm:px-8 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10">
+                
+                <!-- Brand Manifesto -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-charcoal-900 border border-champagne-400/60 flex items-center justify-center">
+                            <span class="font-serif text-champagne-400 text-xl font-bold">M</span>
+                        </div>
+                        <span class="font-serif text-2xl font-semibold tracking-[0.18em] text-cream-50">MASU CUPBOARDS</span>
+                    </div>
+                    <p class="font-serif italic text-xl text-champagne-300 mt-4">
+                        "Transforming Spaces. Creating Beautiful Living."
+                    </p>
+                    <p class="mt-4 text-sm text-cream-300/75 leading-relaxed max-w-md">
+                        Professional cabinet-making, custom kitchens, bedroom wardrobes, headboards, TV stands, wall units, and office furniture in Mpumalanga.
+                    </p>
+                </div>
+
+                <!-- Navigation -->
+                <div class="lg:col-span-3">
+                    <h4 class="text-xs font-bold tracking-[0.24em] uppercase text-champagne-400 mb-5">Navigation</h4>
+                    <ul class="space-y-3 text-sm text-cream-300/85">
+                        <li><a href="#home" class="hover:text-champagne-400 transition-colors">Home</a></li>
+                        <li><a href="#products" class="hover:text-champagne-400 transition-colors">Our Furniture</a></li>
+                        <li><a href="#gallery" class="hover:text-champagne-400 transition-colors">Project Gallery</a></li>
+                        <li><a href="#about" class="hover:text-champagne-400 transition-colors">About MASU Cupboards</a></li>
+                        <li><a href="#faq" class="hover:text-champagne-400 transition-colors">FAQ</a></li>
+                        <li><a href="#quotation" class="hover:text-champagne-400 transition-colors">Request a Quote</a></li>
+                    </ul>
+                </div>
+
+                <!-- Location & Contact -->
+                <div class="lg:col-span-4">
+                    <h4 class="text-xs font-bold tracking-[0.24em] uppercase text-champagne-400 mb-5">Contact & Service Areas</h4>
+                    <ul class="space-y-3 text-sm text-cream-300/85">
+                        <li>
+                            <strong class="text-cream-50 font-medium">Address:</strong><br>
+                            Opposite WEM School, Kabokweni, 1245, Mpumalanga, South Africa.
+                        </li>
+                        <li>
+                            <strong class="text-cream-50 font-medium">Telephone / WhatsApp:</strong><br>
+                            <a href="tel:0637075260" class="text-champagne-300 hover:underline">063 707 5260</a>
+                        </li>
+                        <li>
+                            <strong class="text-cream-50 font-medium">Service Areas:</strong><br>
+                            Kabokweni, Mbombela, White River, Barberton & nearby areas.
+                        </li>
+                        <li class="pt-2">
+                            <a href="https://wa.me/27637075260" target="_blank" rel="noopener noreferrer" 
+                               class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-champagne-400 hover:text-champagne-300">
+                                <span>Connect on WhatsApp</span>
+                                <span>→</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Copyright Row -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/60">
+                <p>© <span id="current-year"></span> MASU CUPBOARDS. All rights reserved.</p>
+                <p class="tracking-[0.2em] uppercase text-[10px] text-champagne-400/80">
+                    Beautiful Spaces • Quality Craftsmanship • Modern Living
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         12. ORIGINAL WHATSAPP FLOATING BUTTON – BOTTOM RIGHT (MANDATORY)
+    ====================================================================== -->
+    <a href="https://wa.me/27637075260" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat with MASU CUPBOARDS on WhatsApp (063 707 5260)"
+       class="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-50 group flex items-center gap-3 focus:outline-none">
+        
+        <!-- Desktop Hover Tooltip -->
+        <span class="hidden md:inline-block bg-charcoal-950 text-cream-50 border border-champagne-400/40 text-xs font-medium tracking-wide px-4 py-2 rounded-full shadow-xl opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 pointer-events-none">
+            WhatsApp: 063 707 5260
+        </span>
+
+        <!-- Official WhatsApp Circular Button with Floating & Pulse Animation -->
+        <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white flex items-center justify-center shadow-2xl shadow-[#25D366]/40 animate-float-slow transition-transform duration-300 group-hover:scale-110">
+            <!-- Subtle Pulse Ring -->
+            <span class="absolute inset-0 rounded-full bg-[#25D366] animate-pulse-ring -z-10"></span>
+            <!-- Official Recognisable WhatsApp SVG Logo -->
+            <svg class="w-8 h-8 sm:w-9 sm:h-9 fill-current" viewBox="0 0 448 512" aria-hidden="true">
+                <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+        </div>
+    </a>
+
+    <!-- =====================================================================
+         13. LIGHTBOX MODAL & CUSTOM TOAST MESSAGE SYSTEM (NO ALERT())
+    ====================================================================== -->
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 z-[80] bg-charcoal-950/95 backdrop-blur-xl hidden items-center justify-center p-4 sm:p-8" onclick="closeLightbox(event)">
+        <button onclick="closeLightbox(event, true)" aria-label="Close Gallery Preview" class="absolute top-5 right-5 sm:top-8 sm:right-8 w-11 h-11 rounded-full bg-white/10 hover:bg-champagne-400 text-white hover:text-charcoal-950 flex items-center justify-center transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <div class="max-w-4xl w-full bg-charcoal-900 rounded-2xl overflow-hidden border border-champagne-400/30 shadow-2xl" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Project detail" class="w-full max-h-[70vh] object-cover">
+            <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="lightbox-tag" class="text-[10px] tracking-[0.24em] uppercase text-champagne-400 font-semibold"></span>
+                    <h3 id="lightbox-title" class="font-serif text-2xl text-cream-50 mt-1"></h3>
+                </div>
+                <button onclick="quoteFromLightbox()" class="btn-luxury px-6 py-3 rounded-xl bg-champagne-400 text-charcoal-950 font-semibold text-xs tracking-[0.15em] uppercase">
+                    Request Similar Design
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Non-Intrusive Message Toast -->
+    <div id="toast-box" class="fixed top-24 left-1/2 -translate-x-1/2 z-[90] pointer-events-none opacity-0 transition-all duration-300">
+        <div class="bg-charcoal-950 text-cream-50 border border-champagne-400/60 px-6 py-3.5 rounded-full shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-champagne-400"></span>
+            <span id="toast-message">Notification</span>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         14. INTERACTIVE APPLICATION LOGIC & ANIMATION ENGINE
+    ====================================================================== -->
+    <script>
+        // Set dynamic footer year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // 1. Preloader Sequence
+        window.addEventListener('load', () => {
+            const bar = document.getElementById('loader-bar');
+            const preloader = document.getElementById('preloader');
+            if (bar) bar.style.width = '100%';
+            setTimeout(() => {
+                if (preloader) {
+                    preloader.style.opacity = '0';
+                    setTimeout(() => preloader.remove(), 700);
+                }
+            }, 550);
+        });
+
+        // 2. Non-Blocking Custom Notification Toast (Replaces browser alert())
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('opacity-0', '-translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-2');
+            }, 4000);
+        }
+
+        // 3. Navbar Scroll Glassmorphism & Mobile Menu Toggle
+        const navContainer = document.getElementById('nav-container');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 40) {
+                navContainer.classList.add('glass-dark', 'shadow-2xl');
+            } else {
+                navContainer.classList.remove('glass-dark', 'shadow-2xl');
+            }
+        }, { passive: true });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const iconOpen = document.getElementById('menu-icon-open');
+        const iconClose = document.getElementById('menu-icon-close');
+        let menuOpen = false;
+
+        function toggleMobileMenu(forceClose = false) {
+            menuOpen = forceClose ? false : !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('scale-y-0', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.add('scale-y-100', 'opacity-100', 'pointer-events-auto');
+                iconOpen.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('scale-y-0', 'opacity-0', 'pointer-events-none');
+                mobileMenu.classList.remove('scale-y-100', 'opacity-100', 'pointer-events-auto');
+                iconOpen.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        mobileBtn.addEventListener('click', () => toggleMobileMenu());
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => toggleMobileMenu(true));
+        });
+
+        // 4. Hero Cinematic Video + Automatic Crossfade Photography Fallback Engine
+        const heroVideo = document.getElementById('hero-video');
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        const heroDots = document.querySelectorAll('.hero-dot');
+        let currentSlide = 0;
+
+        function goToHeroSlide(index) {
+            heroSlides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            heroDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('w-3', 'bg-white/30');
+                    dot.classList.add('w-8', 'bg-champagne-400');
+                } else {
+                    dot.classList.remove('w-8', 'bg-champagne-400');
+                    dot.classList.add('w-3', 'bg-white/30');
+                }
+            });
+            currentSlide = index;
+        }
+
+        // Continuously cycle high-res luxury photography underneath & as seamless fallback
+        setInterval(() => {
+            const next = (currentSlide + 1) % heroSlides.length;
+            goToHeroSlide(next);
+        }, 6500);
+
+        heroDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const idx = parseInt(dot.getAttribute('data-slide'), 10);
+                goToHeroSlide(idx);
+                // Temporarily reveal the photography slideshow if user interacts with slide dots
+                if (heroVideo) heroVideo.style.opacity = '0';
+            });
+        });
+
+        // If video fails to load or stalls on slow mobile networks, gracefully fade it out to reveal the Ken Burns slideshow
+        if (heroVideo) {
+            heroVideo.addEventListener('error', () => {
+                heroVideo.style.display = 'none';
+            });
+            heroVideo.play().catch(() => {
+                // Autoplay restricted on low-power mode; fall back cleanly to animated photography
+                heroVideo.style.display = 'none';
+            });
+        }
+
+        // 5. Scroll Reveal Intersection Observer
+        const observerOptions = {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        };
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-up, .reveal-fade').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 6. Gallery Filter & Lightbox Modal
+        const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-champagne-400', 'text-charcoal-950', 'font-semibold');
+                    b.classList.add('bg-charcoal-900', 'text-cream-200', 'font-medium');
+                });
+                btn.classList.remove('bg-charcoal-900', 'text-cream-200', 'font-medium');
+                btn.classList.add('bg-champagne-400', 'text-charcoal-950', 'font-semibold');
+
+                galleryCards.forEach(card => {
+                    const cat = card.getAttribute('data-category');
+                    if (filter === 'all' || cat === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        let activeLightboxTitle = '';
+        function openLightbox(cardEl) {
+            const img = cardEl.querySelector('img');
+            const tag = cardEl.querySelector('span').textContent;
+            const title = cardEl.querySelector('h3').textContent;
+            activeLightboxTitle = title;
+
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-tag').textContent = tag;
+            document.getElementById('lightbox-title').textContent = title;
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox(e, force = false) {
+            if (force || e.target.id === 'lightbox-modal') {
+                const modal = document.getElementById('lightbox-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function quoteFromLightbox() {
+            closeLightbox(null, true);
+            const notesField = document.getElementById('q-notes');
+            if (notesField) {
+                notesField.value = `Interested in a design inspired by: ${activeLightboxTitle}.`;
+            }
+            document.getElementById('quotation').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Pre-filled quotation enquiry for "${activeLightboxTitle}"`);
+        }
+
+        // 7. Product Card "Request a Quote" Direct Pre-Fill
+        function selectFurnitureForQuote(categoryName) {
+            const selectEl = document.getElementById('q-furniture');
+            const quoteSection = document.getElementById('quotation');
+            if (selectEl) {
+                selectEl.value = categoryName;
+            }
+            if (quoteSection) {
+                quoteSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`Selected "${categoryName}" for your quotation.`);
+        }
+
+        // 8. Automatic & Interactive Testimonial Highlighter
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        const tDots = document.querySelectorAll('.t-dot');
+        let activeTestimonial = 0;
+
+        function setActiveTestimonial(index) {
+            activeTestimonial = index;
+            testimonialCards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.remove('border-white/10');
+                    card.classList.add('border-champagne-400/60', 'lg:-translate-y-2');
+                } else {
+                    card.classList.add('border-white/10');
+                    card.classList.remove('border-champagne-400/60', 'lg:-translate-y-2');
+                }
+            });
+            tDots.forEach((dot, i) => {
+                if (i === index) {
+                    dot.classList.remove('w-3', 'bg-white/25');
+                    dot.classList.add('w-8', 'bg-champagne-400');
+                } else {
+                    dot.classList.remove('w-8', 'bg-champagne-400');
+                    dot.classList.add('w-3', 'bg-white/25');
+                }
+            });
+        }
+
+        setInterval(() => {
+            setActiveTestimonial((activeTestimonial + 1) % testimonialCards.length);
+        }, 5500);
+
+        // 9. Animated FAQ Accordion
+        function toggleFaq(buttonEl) {
+            const item = buttonEl.closest('.faq-item');
+            const icon = buttonEl.querySelector('.faq-icon');
+            const isOpen = item.classList.contains('open');
+
+            // Close all items for clean architectural presentation
+            document.querySelectorAll('.faq-item').forEach(el => {
+                el.classList.remove('open');
+                const ic = el.querySelector('.faq-icon');
+                if (ic) ic.classList.remove('rotate-45');
+            });
+
+            if (!isOpen) {
+                item.classList.add('open');
+                if (icon) icon.classList.add('rotate-45');
+            }
+        }
+
+        // 10. Quotation Form Submission & WhatsApp Destination Formatting
+        let latestFormattedEnquiry = '';
+        const quotationForm = document.getElementById('quotation-form');
+
+        quotationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('q-name').value.trim();
+            const phone = document.getElementById('q-phone').value.trim();
+            const email = document.getElementById('q-email').value.trim() || 'Not provided';
+            const furniture = document.getElementById('q-furniture').value;
+            const design = document.getElementById('q-design').value;
+            const measurements = document.getElementById('q-measurements').value.trim() || 'To be measured';
+            const location = document.getElementById('q-location').value.trim();
+            const notes = document.getElementById('q-notes').value.trim() || 'None';
+
+            if (!name || !phone || !location) {
+                showToast('Please fill in your Name, Phone Number, and Location.');
+                return;
+            }
+
+            latestFormattedEnquiry = 
+                `Hello MASU CUPBOARDS, I would like to request a free quotation:%0A%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                `*Email:* ${encodeURIComponent(email)}%0A` +
+                `*Furniture Required:* ${encodeURIComponent(furniture)}%0A` +
+                `*Preferred Design:* ${encodeURIComponent(design)}%0A` +
+                `*Measurements:* ${encodeURIComponent(measurements)}%0A` +
+                `*Location:* ${encodeURIComponent(location)}%0A` +
+                `*Additional Requirements:* ${encodeURIComponent(notes)}`;
+
+            const waUrl = `https://wa.me/27637075260?text=${latestFormattedEnquiry}`;
+            document.getElementById('whatsapp-quote-dispatch').href = waUrl;
+            document.getElementById('confirmation-summary').textContent = 
+                `Thank you, ${name}. Your quotation request for ${furniture} (${design}) in ${location} is ready to send directly to MASU CUPBOARDS.`;
+
+            const confirmBox = document.getElementById('quotation-confirmation');
+            confirmBox.classList.remove('hidden');
+            confirmBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            showToast('Your quotation request is ready!');
+        });
+
+        function copyQuoteSummary() {
+            const plainText = decodeURIComponent(latestFormattedEnquiry.replace(/%0A/g, '\n')).replace(/\*/g, '');
+            const tempInput = document.createElement('textarea');
+            tempInput.value = plainText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Enquiry details copied to clipboard.');
+        }
+
+        // 11. Quick Contact Form Handler
+        document.getElementById('quick-contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('c-name').value.trim();
+            const phone = document.getElementById('c-phone').value.trim();
+            const msg = document.getElementById('c-message').value.trim();
+
+            if (!name || !phone || !msg) {
+                showToast('Please complete all fields in the contact form.');
+                return;
+            }
+
+            const waMsg = `Hello MASU CUPBOARDS,%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Message:* ${encodeURIComponent(msg)}`;
+            window.open(`https://wa.me/27637075260?text=${waMsg}`, '_blank', 'noopener,noreferrer');
+            showToast('Opening WhatsApp to send your message...');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
